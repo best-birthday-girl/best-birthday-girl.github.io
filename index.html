@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>祝Yuying学姐生日快乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="page">
+    <!-- 第一屏：与 LaraBirthday-master 相同结构——蜡烛与蛋糕同级，靠 JS 算 top 插在蛋糕上 -->
+    <section class="hero" id="firstsection">
+      <div class="velas">
+        <div class="fuego"></div>
+        <div class="fuego"></div>
+        <div class="fuego"></div>
+        <div class="fuego"></div>
+        <div class="fuego"></div>
+      </div>
+      <embed id="cake" src="cake.svg" width="200px" height="500px" type="image/svg+xml" />
+      <h1 class="title">祝全世界最棒的<br>Yuying学姐<br>生日快乐</h1>
+      <!-- 把 mp3 文件放在同目录下，文件名改为你的文件（如 birthday.mp3） -->
+      <audio class="birthday-audio" controls src="mine.m4a"></audio>
+    </section>
+
+    <!-- 第二屏：祝福语（直接改下面这段文字即可） -->
+    <section class="blessing-section">
+      <h2 class="section-title">远远的祝福</h2>
+      <div class="blessing-card">
+        <!-- ========== 在这里填写你的多行祝福语：编辑下面 <div class="blessing-content"> 里的文字，换行会保留 ========== -->
+        <div class="blessing-content">Yuying学姐生日快乐吖！
+愿学姐新的一岁闪闪发光升职加薪 💸
+学姐的龙虾越来越听话越来越能干 💪
+让AIkuku给学姐赚钱暴富 🦞
+内心的理想通通都能实现 💯
+而且永远健康开心美丽！</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      function setVelasTop() {
+        var velasTop = window.innerHeight * 0.5 - 130;
+        var el = document.querySelector('.velas');
+        if (el) el.style.top = velasTop + 'px';
+      }
+      setVelasTop();
+      window.addEventListener('resize', setVelasTop);
+    })();
+  </script>
+</body>
+
+</html>

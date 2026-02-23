@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-start: #ffecd2;
+  --bg-mid: #fcb69f;
+  --bg-end: #ff9a9e;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-warm: #8b6a60;
+  --text-strong: #c45c4a;
+  --accent: #e88b7a;
+  --accent-light: #f8d4ce;
+  --shadow: rgba(196, 92, 74, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Serif SC', 'Microsoft YaHei', '微软雅黑', serif;
+  background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-mid) 40%, var(--bg-end) 100%);
+  color: var(--text-warm);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 主布局 */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 第一屏：与 LaraBirthday-master 一致 ========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+#cake {
+  display: block;
+  position: relative;
+  margin: -25em auto 0 auto;
+  filter: drop-shadow(0 12px 24px var(--shadow));
+}
+
+/* 蜡烛（与 LaraBirthday 相同：absolute + top 由 JS 根据视口高度计算） */
+.velas {
+  background: #ffffff;
+  border-radius: 10px;
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  margin-left: -2.5px;
+  margin-top: -8.33333333px;
+  width: 5px;
+  height: 35px;
+  transform: translateY(-300px);
+  backface-visibility: hidden;
+  animation: in 500ms 6s ease-out forwards;
+}
+
+.velas::after,
+.velas::before {
+  background: rgba(255, 0, 0, 0.4);
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2.22222222px;
+}
+
+.velas::after {
+  top: 25%;
+  left: 0;
+}
+
+.velas::before {
+  top: 45%;
+  left: 0;
+}
+
+.fuego {
+  border-radius: 100%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  margin-left: -2.2px;
+  width: 6.66666667px;
+  height: 18px;
+}
+
+.fuego:nth-child(1) { animation: fuego 2s 6.5s infinite; }
+.fuego:nth-child(2) { animation: fuego 1.5s 6.5s infinite; }
+.fuego:nth-child(3) { animation: fuego 1s 6.5s infinite; }
+.fuego:nth-child(4) { animation: fuego 0.5s 6.5s infinite; }
+.fuego:nth-child(5) { animation: fuego 0.2s 6.5s infinite; }
+
+@keyframes in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fuego {
+  0%, 100% {
+    background: rgba(254, 248, 97, 0.5);
+    box-shadow: 0 0 40px 10px rgba(248, 233, 209, 0.2);
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    background: rgba(255, 50, 0, 0.1);
+    box-shadow: 0 0 40px 20px rgba(248, 233, 209, 0.2);
+    transform: translateY(-20px) scale(0);
+  }
+}
+
+.title {
+  font-family: 'ZCOOL KuaiLe', 'Noto Serif SC', sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-warm);
+  opacity: 0.95;
+}
+
+.birthday-audio {
+  display: block;
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ========== 第二屏：写祝福 ========== */
+.blessing-section {
+  margin-top: 3rem;
+  padding: 2rem 0;
+}
+
+.section-title {
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  font-size: 1.75rem;
+  color: var(--text-strong);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.blessing-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 40px var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.blessing-content {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-warm);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  font-size: 0.95rem;
+  color: var(--text-warm);
+  opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1rem 1rem 2rem;
+  }
+  .title {
+    font-size: 1.5rem;
+  }
+  #cake {
+    width: 160px;
+    height: 400px;
+  }
+}
